@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desert Oracle 🌵 Mystic Fortunes of the Palm Springs Desert</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a0a2e 0%, #3d1e6d 50%, #0f0326 100%);
+            color: #f8e6d0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated stars background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            color: #ffd700;
+            font-weight: normal;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            color: #d4af37;
+            margin-bottom: 3rem;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .card-container {
+            perspective: 1000px;
+            margin: 3rem auto;
+            height: 400px;
+            position: relative;
+        }
+
+        .card {
+            width: 280px;
+            height: 400px;
+            margin: 0 auto;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #2a1a4e 0%, #1a0a3e 100%);
+            border: 3px solid #d4af37;
+        }
+
+        .card-back::before {
+            content: '🌵';
+            font-size: 120px;
+            opacity: 0.3;
+            position: absolute;
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #4a2a6e 0%, #2a1a5e 100%);
+            border: 3px solid #ffd700;
+            transform: rotateY(180deg);
+        }
+
+        .card-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            color: #ffd700;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .card-message {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #f8e6d0;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #d4af37 0%, #ffd700 100%);
+            color: #1a0a2e;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+            margin-top: 2rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .instruction {
+            font-size: 1rem;
+            color: #d4af37;
+            margin-top: 1.5rem;
+            font-style: italic;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                width: 240px;
+                height: 340px;
+            }
+
+            .card-icon {
+                font-size: 60px;
+            }
+
+            .card-title {
+                font-size: 1.4rem;
+            }
+
+            .card-message {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <div class="container">
+        <h1>🔮 Desert Oracle 🔮</h1>
+        <p class="subtitle">Mystic Fortunes of the Palm Springs Desert</p>
+
+        <div class="card-container">
+            <div class="card" id="card">
+                <div class="card-face card-back">
+                    <p style="color: #d4af37; font-size: 1.2rem;">Tap to reveal<br>your fortune</p>
+                </div>
+                <div class="card-face card-front">
+                    <div class="card-icon" id="cardIcon">🌵</div>
+                    <div class="card-title" id="cardTitle">The Desert</div>
+                    <div class="card-message" id="cardMessage">Your fortune awaits...</div>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn" id="drawBtn" style="display: none;">Draw Another Card</button>
+        <p class="instruction" id="instruction">Click the card to reveal your fortune</p>
+    </div>
+
+    <script>
+        const fortunes = [
+            {
+                icon: '🌵',
+                title: 'The Saguaro',
+                message: 'Stand tall and patient. Like the desert cactus, your resilience will be rewarded in time.'
+            },
+            {
+                icon: '🌙',
+                title: 'Desert Moon',
+                message: 'Cool winds are coming. Trust your intuition under the night sky.'
+            },
+            {
+                icon: '☀️',
+                title: 'The Blazing Sun',
+                message: 'Your energy is at its peak. This is your moment to shine brightly.'
+            },
+            {
+                icon: '🦎',
+                title: 'The Lizard',
+                message: 'Adapt and flow. Change is not your enemy but your ally.'
+            },
+            {
+                icon: '💎',
+                title: 'Desert Crystal',
+                message: 'Hidden treasures await. Look beneath the surface of ordinary things.'
+            },
+            {
+                icon: '🌪️',
+                title: 'The Dust Devil',
+                message: 'Chaos brings clarity. Let the whirlwind pass and see what remains.'
+            },
+            {
+                icon: '🏜️',
+                title: 'The Oasis',
+                message: 'Rest and renewal are near. Seek out your sanctuary.'
+            },
+            {
+                icon: '🦂',
+                title: 'The Scorpion',
+                message: 'Protect what matters. Your boundaries are sacred.'
+            },
+            {
+                icon: '⭐',
+                title: 'Desert Star',
+                message: 'Navigate by your own light. You know the way forward.'
+            },
+            {
+                icon: '🌺',
+                title: 'Cactus Bloom',
+                message: 'Beauty emerges from harsh conditions. Your efforts will blossom unexpectedly.'
+            },
+            {
+                icon: '🦅',
+                title: 'The Desert Hawk',
+                message: 'Rise above the situation. A higher perspective reveals new opportunities.'
+            },
+            {
+                icon: '🔥',
+                title: 'Sacred Fire',
+                message: 'Passion fuels purpose. Let your enthusiasm guide your next steps.'
+            },
+            {
+                icon: '💧',
+                title: 'Rare Rain',
+                message: 'Abundance is coming. When it rains in the desert, everything transforms.'
+            },
+            {
+                icon: '🎰',
+                title: 'The Gambler',
+                message: 'Trust the odds you create. Your calculated risk will pay off.'
+            },
+            {
+                icon: '🌄',
+                title: 'Desert Dawn',
+                message: 'New beginnings are here. Each sunrise brings fresh possibilities.'
+            },
+            {
+                icon: '🪨',
+                title: 'Ancient Stone',
+                message: 'Your foundation is solid. Build upon what has already proven strong.'
+            },
+            {
+                icon: '🐕',
+                title: 'Loyal Companion',
+                message: 'Trust and friendship surround you. Those who matter most are by your side.'
+            },
+            {
+                icon: '🎨',
+                title: 'The Creator',
+                message: 'Your vision matters. What you make today will inspire others tomorrow.'
+            },
+            {
+                icon: '🌈',
+                title: 'Desert Rainbow',
+                message: 'After the storm comes wonder. Keep your eyes open for magic.'
+            },
+            {
+                icon: '✨',
+                title: 'Stardust Trail',
+                message: 'You leave brilliance in your wake. Your impact is greater than you realize.'
+            }
+        ];
+
+        const card = document.getElementById('card');
+        const drawBtn = document.getElementById('drawBtn');
+        const instruction = document.getElementById('instruction');
+        const cardIcon = document.getElementById('cardIcon');
+        const cardTitle = document.getElementById('cardTitle');
+        const cardMessage = document.getElementById('cardMessage');
+
+        let isFlipped = false;
+
+        // Generate stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = star.style.height = Math.random() * 3 + 1 + 'px';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        function drawFortune() {
+            const fortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+            cardIcon.textContent = fortune.icon;
+            cardTitle.textContent = fortune.title;
+            cardMessage.textContent = fortune.message;
+        }
+
+        function flipCard() {
+            if (!isFlipped) {
+                card.classList.add('flipped');
+                isFlipped = true;
+                setTimeout(() => {
+                    drawBtn.style.display = 'block';
+                    instruction.textContent = 'May the desert spirits guide you';
+                }, 800);
+            }
+        }
+
+        function resetCard() {
+            card.classList.remove('flipped');
+            isFlipped = false;
+            drawBtn.style.display = 'none';
+            instruction.textContent = 'Click the card to reveal your fortune';
+            drawFortune();
+        }
+
+        card.addEventListener('click', flipCard);
+        drawBtn.addEventListener('click', resetCard);
+
+        // Initialize
+        createStars();
+        drawFortune();
+    </script>
+</body>
+</html>
